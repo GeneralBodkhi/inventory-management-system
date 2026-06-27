@@ -1,0 +1,15 @@
+[
+  {
+    "project_name": "Метеостанция СПБ",
+    "missing_parts_info": [
+      "Дисплей OLED 0.96: 1 шт.",
+      "Резистор 10кОм: 1 шт."
+    ]
+  },
+  {
+    "project_name": "3",
+    "missing_parts_info": [
+      "Дисплей OLED 0.96: 1 шт."
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+/* DarkTheme.css */
+:root.dark {
+  --bg-main: #0f172a;
+  --bg-card: #1e2937;
+  --bg-accent: #334155;
+  --bg-panel: #1e2937;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dark: #cbd5e1;
+  --border-color: #475569;
+
+  --primary: #60a5fa;
+  --primary-hover: #3b82f6;
+  
+  --warehouse-primary: #2dd4bf;
+  --warehouse-hover: #14b8a6;
+  --warehouse-light: #164e63;
+  --warehouse-border: #2dd4bf44;
+
+  --btn-edit-bg: #334155;
+  --btn-edit-text: #e2e8f0;
+  --btn-edit-hover: #475569;
+  
+  --danger: #f87171;
+  --danger-bg: #7f1d1d;
+  --danger-hover: #991b1b;
+
+  --success-bg: #14532d;
+  --success-text: #86efac;
+  --warning-bg: #78350f;
+  --warning-text: #fbbf24;
+}
+
+html.dark, body.dark, #app.dark {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+html.dark .app-card-container,
+html.dark .modal-content,
+html.dark .stock-table,
+html.dark .filter-panel,
+html.dark .top-bar {
+  background: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.dark .sidebar {
+  background-color: #0f172a !important;
+}
+
+html.dark .menu-item,
+html.dark .group-trigger {
+  color: #cbd5e1;
+}
+
+html.dark .menu-item:hover,
+html.dark .group-trigger:hover {
+  background-color: #1e2937;
+}
+
+html.dark .theme-btn {
+  background: #475569;
+  color: #e2e8f0;
+}
+
+html.dark .part-tag{color: white;}
+html.dark .part-tag.not-ready{color: white;}
+html.dark .item-tag{color: white;}
+html.dark .item-row{background-color: rgb(63, 106, 106); color: white}
+html.dark .username{color: white;}
+.btn-add-item{margin-bottom: 15px;}

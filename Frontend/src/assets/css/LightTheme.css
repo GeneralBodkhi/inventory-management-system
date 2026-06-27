@@ -1,0 +1,574 @@
+/* ==========================================================================
+   ПЕРЕМЕННЫЕ И БАЗОВЫЕ НАСТРОЙКИ (Цветовая палитра Light Theme)
+   ========================================================================== */
+:root {
+  /* Основные фоны и текст */
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-accent: #f1f5f9;
+  --bg-panel: #f8fafc;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-dark: #475569;
+  --border-color: #e2e8f0;
+
+  /* Брендовые цвета (Основной синий/изумрудный) */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  
+  /* Складские акценты (Изумрудный для склада) */
+  --warehouse-primary: #0f766e;
+  --warehouse-hover: #0d615a;
+  --warehouse-light: #f0fdfa;
+  --warehouse-border: #ccfbf1;
+
+  /* Кнопки и статусы */
+  --btn-edit-bg: #f1f5f9;
+  --btn-edit-text: #334155;
+  --btn-edit-hover: #e2e8f0;
+  
+  --danger: #dc2626;
+  --danger-bg: #fff5f5;
+  --danger-hover: #fee2e2;
+
+  --success-bg: #def7ec;
+  --success-text: #03543f;
+  
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+
+  /* Модальное окно */
+  --modal-backdrop: rgba(0, 0, 0, 0.5);
+}
+
+/* Глобальный сброс базовых стилей */
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+code {
+  background: var(--bg-accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--text-dark);
+  font-weight: bold;
+  font-family: monospace;
+}
+
+/* ==========================================================================
+   КОМПОНЕНТЫ ИНТЕРФЕЙСА (Кнопки, таблицы, формы, модалки)
+   ========================================================================== */
+
+/* Общие кнопки */
+.btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s, color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-primary { background-color: var(--primary); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+/* Кнопки для склада (если нужен изумрудный цвет) */
+.btn-warehouse { background-color: var(--warehouse-primary); color: white; }
+.btn-warehouse:hover { background-color: var(--warehouse-hover); }
+
+.btn-edit { background-color: var(--btn-edit-bg); color: var(--btn-edit-text); }
+.btn-edit:hover { background-color: var(--btn-edit-hover); }
+
+.btn-delete { background-color: var(--danger-bg); color: var(--danger); }
+.btn-delete:hover { background-color: var(--danger-hover); }
+
+.btn-cancel { background-color: #cbd5e1; color: #334155; }
+
+/* Карточки и контейнеры модулей */
+.app-card-container {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Сетки и шапки страниц */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.page-header h1 { margin: 0; font-size: 1.5rem; color: var(--text-main); }
+.subtitle { margin: 4px 0 0 0; color: var(--text-muted); font-size: 0.9rem; }
+
+/* Фильтры */
+.filter-panel {
+  background: var(--bg-panel);
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+}
+.filter-group { display: flex; align-items: center; gap: 12px; }
+.filter-group label { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+.filter-group select { padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem; outline: none; background-color: white; }
+
+/* Универсальные таблицы */
+.table-responsive { width: 100%; overflow-x: auto; }
+.app-table { width: 100%; border-collapse: collapse; text-align: left; }
+.app-table th, .app-table td { padding: 14px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+.app-table th { background-color: var(--bg-panel); color: var(--text-muted); font-weight: 600; }
+
+/* Ячейка действий */
+.actions-td {
+    vertical-align: middle; 
+    padding: 8px 12px;
+}
+.actions-td .btn {
+  margin-right: 8px;
+}
+.actions-td .btn:last-child {
+  margin-right: 0;
+}
+.actions-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+/* Теги и бейджи количества */
+.part-type-tag {
+  background: var(--warehouse-light);
+  color: var(--warehouse-primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border: 1px solid var(--warehouse-border);
+}
+.count-badge { padding: 4px 10px; border-radius: 20px; font-weight: bold; background: var(--success-bg); color: var(--success-text); font-size: 0.9rem; }
+.count-badge.low { background: var(--warning-bg); color: var(--warning-text); }
+.count-badge.empty { background: var(--danger-bg); color: var(--danger); }
+
+/* Бейджи сложности для проектов */
+.diff-badge { padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+.diff-badge.low { background: var(--success-bg); color: var(--success-text); }
+.diff-badge.medium { background: var(--warning-bg); color: var(--warning-text); }
+.diff-badge.high { background: var(--danger-bg); color: var(--danger); }
+
+/* Скроллируемые списки внутри ячеек таблиц (для проектов/наборов) */
+.parts-list-tags, .items-summary { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 6px; 
+  max-width: 380px; 
+  max-height: 110px; 
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.parts-list-tags::-webkit-scrollbar, .items-summary::-webkit-scrollbar { width: 4px; }
+.parts-list-tags::-webkit-scrollbar-thumb, .items-summary::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.part-tag { background: var(--bg-panel); color: #334155; border: 1px solid #cbd5e1; padding: 3px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 500; white-space: nowrap; }
+.part-tag.not-ready { border-color: #fca5a5; background: var(--danger-bg); color: var(--danger); }
+.item-tag { background: var(--bg-panel); color: #7fab50; border: 1px solid #cbd5e1; padding: 3px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 500; white-space: nowrap; }
+
+
+/* Формы и модальные окна */
+.modal-backdrop { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--modal-backdrop); display: flex; justify-content: center; align-items: center; z-index: 999; }
+.modal-content { background: white; width: 100%; max-width: 520px; padding: 24px; border-radius: 8px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h2 { margin: 0; font-size: 1.25rem; color: var(--text-main); }
+.close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #94a3b8; }
+
+.modal-form { display: flex; flex-direction: column; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
+.form-group input, .form-group select, .form-group textarea { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; outline: none; background: white; font-family: inherit; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+.form-group select:disabled, .form-group input:disabled { background-color: var(--bg-accent); color: var(--text-muted); cursor: not-allowed; }
+
+/* Динамические строки в формах */
+/* Полностью переписанная секция спецификации */
+.parts-section {
+    margin-top: 24px;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.parts-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+/* Строка с деталями */
+.part-form-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+/* Селект занимает все место */
+.select-part-type {
+    flex: 1;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+}
+
+/* Инпут без стрелок */
+.input-part-qty {
+    width: 90px;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    text-align: center;
+
+}
+.input-part-qty::-webkit-outer-spin-button,
+.input-part-qty::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+/* Сброс для Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Большой и красивый чекбокс */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.checkbox-label input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+/* Кнопка удаления */
+.btn-remove-row {
+    height: 44px;
+    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff1f2;
+    border: 1px solid #fecaca;
+    color: #e11d48;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn-remove-row:hover { background: #fee2e2; }
+
+/* Кнопка добавления */
+.btn-add-row {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.loading-state { text-align: center; padding: 40px; color: var(--text-muted); font-weight: 500; }
+
+/* ==========================================================================
+   СТРУКТУРА ЛЕЙАУТА (AppLayout / AuthLayout / Login)
+   ========================================================================= */
+
+/* Страница логина */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+.login-card { width: 100%; max-width: 400px; background-color: #ffffff; padding: 40px 30px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); }
+.card-header { text-align: center; margin-bottom: 30px; }
+.card-header h2 { margin: 0 0 8px 0; color: var(--text-main); font-size: 1.75rem; }
+.error-alert { background-color: var(--danger-bg); border: 1px solid #fca5a5; color: #b91c1c; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 0.9rem; }
+
+/* Главный макет приложения */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Боковое меню */
+.sidebar {
+  width: 260px;
+  background-color: #1e293b;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #334155;
+}
+.logo { padding: 20px; border-bottom: 1px solid #334155; }
+.logo h2 { margin: 0; font-size: 1.2rem; letter-spacing: 0.5px; }
+.user-role { font-size: 0.75rem; color: #38bdf8; text-transform: uppercase; font-weight: bold; margin-top: 4px; display: inline-block; }
+
+.menu { padding: 15px 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; flex: 1; }
+.menu-item { padding: 12px 20px; color: #cbd5e1; text-decoration: none; display: flex; align-items: center; transition: all 0.2s ease; font-size: 0.95rem; }
+.menu-item:hover { background-color: #334155; color: #fff; }
+.menu-item.active { background-color: var(--primary); color: #fff; font-weight: bold; }
+
+.menu-group { display: flex; flex-direction: column; margin-top: 8px; }
+.group-title { padding: 8px 20px; font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: bold; letter-spacing: 0.5px; }
+.group-trigger { width: 100%; background: none; border: none; padding: 12px 20px; color: #94a3b8; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; font-size: 0.85rem; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px; }
+.group-trigger:hover { color: #fff; }
+
+.arrow { font-size: 0.7rem; transition: transform 0.2s ease; color: #64748b; }
+.arrow.rotated { transform: rotate(180deg); }
+.submenu-list { display: flex; flex-direction: column; background-color: #111827; }
+.sub-item { padding-left: 35px; font-size: 0.9rem; }
+
+/* Рабочая область */
+.main-viewport { flex: 1; display: flex; flex-direction: column; overflow: hidden; background-color: var(--bg-main); }
+.top-bar { height: 60px; background-color: #fff; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+.branch-info { color: #334155; font-size: 0.95rem; }
+.user-profile { display: flex; align-items: center; font-size: 0.95rem; color: #334155; }
+.username { font-weight: 500; }
+.logout-btn { background-color: var(--danger); color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; margin-left: 15px; font-weight: 600; font-size: 0.85rem; transition: background 0.2s; }
+.logout-btn:hover { background-color: #dc2626; }
+.content-area { flex: 1; padding: 24px; overflow-y: auto; }
+.btn-save {
+  background-color: var(--primary);
+  color: white;
+}
+.btn-save:hover {
+  background-color: var(--primary-hover);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px; /* Расстояние между кнопками */
+  margin-top: 20px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+}
+.btn-delete {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid transparent;
+}
+.btn-delete:hover {
+  background-color: var(--danger-hover);
+  border-color: var(--danger); /* Добавил бордер для эффекта */
+}
+/* Бейджи ролей */
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.badge.admin { background: #dbeafe; color: #1e40af; }
+.badge.superadmin { background: #fef3c7; color: #92400e; }
+
+/* Wrapper для пароля */
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+}
+.password-input-wrapper input {
+  width: 100%;
+  padding-right: 45px; /* Место под кнопку глаза */
+}
+.password-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Красивый вывод логина */
+.username-code {
+  background: #e2e8f0;
+  color: #334155;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.btn-add-row { 
+  background: var(--primary-light); 
+  color: var(--primary); 
+  border: none; 
+  padding: 5px 12px; 
+  border-radius: 4px; 
+  font-size: 0.8rem; 
+  cursor: pointer; 
+  font-weight: bold; 
+}
+.btn-add-row:hover { background: #dbeafe; }
+
+.btn-remove-row { 
+  background: #fff1f2; 
+  border: 1px solid #fecaca; 
+  color: #e11d48; 
+  border-radius: 4px; 
+  cursor: pointer; 
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+.btn-remove-row:hover { background: #fee2e2; }
+/* Выравнивание чекбокса */
+.checkbox-label { 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+  font-size: 0.85rem; 
+  color: var(--text-dark); 
+  cursor: pointer; 
+  white-space: nowrap;
+  padding: 0 8px;
+}
+
+/* Выравнивание текста в ячейках */
+.type-name {
+    color: var(--text-main);
+}
+.comment-cell {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+/* Красивая textarea, которая наследует стили инпутов */
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: inherit;
+    resize: vertical; /* Разрешаем менять только высоту */
+}
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+/* Исправление модалки: жесткий контроль высоты */
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh; /* Не больше 90% экрана */
+  display: flex;
+  flex-direction: column; /* Важно для скролла */
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+  overflow: hidden; /* Скрываем переполнение */
+}
+
+/* Скроллится только тело формы, а не вся модалка */
+.modal-form {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Выделение каждой строки детали в отдельную карточку */
+.item-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #f8fafc;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+}
+
+.item-row:hover {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+}
+
+/* Фиксация размеров для стабильности */
+.select-item-id { flex: 1; height: 42px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0 10px; }
+.input-item-qty { width: 90px; height: 42px; border: 1px solid #cbd5e1; border-radius: 6px; text-align: center; }
+
+.component-tag {
+  background: var(--warehouse-light);
+  color: var(--warehouse-primary);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+  display: inline-block;
+  border: 1px solid var(--warehouse-border);
+}
+
+/* Бейдж филиала в модалке */
+.branch-info-badge {
+  background: var(--warehouse-light);
+  border: 1px solid var(--warehouse-border);
+  color: var(--warehouse-primary);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+/* Улучшение кнопок в модалке */
+.btn-save {
+  background-color: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+
+.btn-save:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-cancel {
+  background-color: #cbd5e1;
+  color: #334155;
+  font-weight: 500;
+}
+
+.btn-cancel:hover {
+  background-color: #b1b9c7;
+}
+
+.stock-table tr td[colspan="5"] {
+  font-style: italic;
+  color: var(--text-muted);
+}

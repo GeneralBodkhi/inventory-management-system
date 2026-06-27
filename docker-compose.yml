@@ -1,0 +1,120 @@
+version: '3.8'
+
+networks:
+  project_network:
+    driver: bridge
+
+services:
+
+  # 3. Kafka + Zookeeper
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    networks:
+      - project_network
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    networks:
+      - project_network
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  # 1. Analytics Worker (Go)
+  analytics:
+    build: ./Analytics
+    depends_on:
+      - kafka
+      - postgres_db
+    networks:
+      - project_network
+    restart: always
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # 2. Frontend (Vue)
+  frontend:
+    build: ./Frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./Frontend:/app
+      - /app/node_modules
+    networks:
+      - project_network
+
+  # 4. NotificationBot (Ruby)
+  notification_bot:
+    build: ./NotificationBot
+    depends_on:
+      - kafka
+    networks:
+      - project_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # 5. Notificator (Yii2)
+  notificator:
+    build: ./Notificator
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./Notificator:/var/www
+      - /var/www/vendor
+    networks:
+      - project_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # 6. StudentsList (Symfony)
+  students_list:
+    build: ./StudentsList
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./StudentsList:/var/www
+      - /var/www/vendor
+    networks:
+      - project_network
+
+  # 7. Workbench (Laravel)
+  workbench:
+    build: ./Workbench
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./Workbench:/var/www
+      - /var/www/vendor
+    networks:
+      - project_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # 8. Postgress
+  postgres_db:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: inventory
+      POSTGRES_USER: inventory_user
+      POSTGRES_PASSWORD: ""
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pgdata:/var/var/lib/postgresql/data
+    networks:
+      - project_network
+
+volumes:
+  pgdata:

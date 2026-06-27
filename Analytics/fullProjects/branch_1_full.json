@@ -1,0 +1,30 @@
+{
+  "branch_id": 1,
+  "city": "Санкт-Петербург",
+  "projects": [
+    {
+      "id": 1,
+      "name": "Метеостанция СПБ",
+      "missing_parts": [
+        {
+          "part_name": "Дисплей OLED 0.96",
+          "count": 1
+        },
+        {
+          "part_name": "Резистор 10кОм",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "3",
+      "missing_parts": [
+        {
+          "part_name": "Дисплей OLED 0.96",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

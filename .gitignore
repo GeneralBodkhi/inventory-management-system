@@ -1,0 +1,17 @@
+pgdata/
+.env
+
+
+Frontend/node_modules/
+Frontend/dist/
+
+
+Notificator/vendor/
+StudentsList/vendor/
+Workbench/vendor/
+*/.env
+*.log
+
+Kafka/
+*.tgz
+*.jar

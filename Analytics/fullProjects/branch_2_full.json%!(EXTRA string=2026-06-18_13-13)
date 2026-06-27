@@ -1,0 +1,24 @@
+{
+  "branch_id": 2,
+  "city": "Москва",
+  "projects": [
+    {
+      "id": 2,
+      "name": "Манипулятор МСК",
+      "missing_parts": [
+        {
+          "part_name": "Резистор 10кОм",
+          "count": 34534
+        },
+        {
+          "part_name": "Сервопривод SG90",
+          "count": 34534
+        },
+        {
+          "part_name": "Дисплей OLED 0.96",
+          "count": 34534
+        }
+      ]
+    }
+  ]
+}
